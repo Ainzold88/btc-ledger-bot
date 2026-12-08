@@ -9,6 +9,9 @@
 #   stop) or below the lowest close of the last 24 candles (trend broken).
 # - No buys in the last 28 steps: a late buy has no time to profit and only
 #   pays the 0.3% fee at the forced closing sale.
+# - Revision note: the trailing stop and trend-break exit are deliberately
+#   separate — the stop protects a single position, the trend exit protects
+#   against a slow reversal that never hits the 3% stop in one move.
 # - One position per asset, at most 30% per asset, so total exposure is capped
 #   and the worst drawdown stays shallow. Score = final BTC x (1 - drawdown),
 #   so protecting drawdown matters as much as gaining.
